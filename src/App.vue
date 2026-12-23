@@ -37,8 +37,9 @@ watch(() => user.measurementUnits, () => {
   ui.isMenuOpen = false;
 });
 
-watch(() => weather.currentCityId, () => {
-  user.addToSearchHistory(weather.currentCityId, weather.currentCityName);
+watch(() => weather.current, (current) => {
+  if (!current) return;
+  user.addToSearchHistory(current.id, current.name, current.main?.temp ?? null, user.measurementUnits);
   ui.isMenuOpen = false;
 });
 

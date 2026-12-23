@@ -1,26 +1,24 @@
 .bg-effect {
-    @apply fixed top-1/2 left-1/2 h-[200vh] w-[200vw] bg-[url('../images/bg-texture.webp')] bg-cover bg-center z-[-1] blur-[100px] transform -translate-x-1/2 -translate-y-1/2 motion-safe:animate-rotate;
+    @apply fixed top-1/2 left-1/2 h-[200vh] w-[200vw] bg-[url('../images/bg-texture.webp')] bg-cover bg-center z-[-1] transform -translate-x-1/2 -translate-y-1/2 motion-safe:animate-rotate;
 }
 
-.bg-effect.aqua {
-    @apply hue-rotate-[280deg];
+/* Base texture is violet; weather classes only set the variables so filter keeps one shape and transitions smoothly */
+.bg-effect {
+    --bg-hue: 0deg;
+    --bg-saturate: 1;
+    --bg-brightness: 1;
+    filter: blur(100px) hue-rotate(var(--bg-hue)) saturate(var(--bg-saturate)) brightness(var(--bg-brightness));
+    transition: filter 2s ease-in-out;
 }
 
-.bg-effect.red {
-    @apply hue-rotate-[90deg];
-}
-
-.bg-effect.blue {
-    @apply hue-rotate-[310deg];
-}
-
-.bg-effect.green {
-    @apply hue-rotate-[220deg];
-}
-
-.bg-effect.yellow {
-    @apply hue-rotate-[145deg];
-}
+.bg-effect.clear { --bg-hue: 120deg; --bg-saturate: 1.2; }
+.bg-effect.clear-night { --bg-hue: 320deg; --bg-brightness: 0.55; }
+.bg-effect.clouds { --bg-hue: 310deg; --bg-saturate: 0.45; }
+.bg-effect.rain { --bg-hue: 280deg; --bg-brightness: 0.8; }
+.bg-effect.storm { --bg-hue: 340deg; --bg-saturate: 0.7; --bg-brightness: 0.5; }
+.bg-effect.snow { --bg-hue: 300deg; --bg-saturate: 0.3; }
+.bg-effect.fog { --bg-saturate: 0.15; --bg-brightness: 0.85; }
+.bg-effect.night { --bg-brightness: 0.6; }
 
 .cloud-icon {
     @apply relative;
@@ -49,4 +47,33 @@
 
 .data-list li .value {
     @apply text-[1.125rem] font-[300] font-lexend line-clamp-1;
+}
+
+.chips {
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+
+.chips::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    @apply shrink-0 h-11 px-4 border-2 border-white rounded-full bg-white/10 flex items-center gap-2 text-[0.9375rem] whitespace-nowrap transition-colors;
+}
+
+.chip-icon {
+    @apply w-11 px-0 justify-center;
+}
+
+.chip-add {
+    @apply border-dashed bg-transparent;
+}
+
+.chip-active {
+    @apply bg-white text-black;
+}
+
+body:not(.reduce-motion) .chip-move {
+    transition: transform 0.4s ease-in-out;
 }
