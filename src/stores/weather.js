@@ -3,8 +3,7 @@ import { computed, ref } from 'vue';
 import { defineStore, storeToRefs } from 'pinia';
 import { useUserStore } from '@/stores/user';
 
-const apiKey = import.meta.env.VITE_APP_API_KEY;
-const api = axios.create({ baseURL: 'https://api.openweathermap.org/data/2.5' });
+const api = axios.create({ baseURL: '/api' });
 
 const round = (value) => (value == null ? null : Math.round(value));
 export const iconUrl = (code) => (code ? `https://openweathermap.org/img/wn/${code}.png` : null);
@@ -71,7 +70,7 @@ export const useWeatherStore = defineStore('weather', () => {
   // API Calls
   const load = async (query, displayName = null) => {
     const id = ++requestId;
-    const params = { ...query, units: measurementUnits.value, appid: apiKey };
+    const params = { ...query, units: measurementUnits.value };
     isLoading.value = true;
     error.value = null;
     try {
@@ -98,7 +97,7 @@ export const useWeatherStore = defineStore('weather', () => {
   const fetchUvData = async (coord, id) => {
     if (!coord) return;
     try {
-      const response = await api.get('/uvi', { params: { lat: coord.lat, lon: coord.lon, appid: apiKey } });
+      const response = await api.get('/uvi', { params: { lat: coord.lat, lon: coord.lon } });
       if (id === requestId) uv.value = response.data;
     } catch (err) {
       console.error(err);
