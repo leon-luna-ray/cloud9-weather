@@ -1,4 +1,4 @@
-const ALLOWED = new Set(['/weather', '/forecast', '/uvi']);
+const ALLOWED = new Set(['/weather']);
 
 export default async (req) => {
   const url = new URL(req.url);
