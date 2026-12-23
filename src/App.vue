@@ -2,8 +2,10 @@
   <div class="h-dvh flex justify-between flex-col">
     <div>
       <Header />
-      <Menu v-if="ui.isMenuOpen" />
-      <Dashboard v-else />
+      <Transition name="fade" mode="out-in">
+        <Menu v-if="ui.isMenuOpen" />
+        <Dashboard v-else />
+      </Transition>
     </div>
     <Footer />
     <div :class="['bg-effect', weather.bgColorClass]"></div>
@@ -37,8 +39,9 @@ watch(() => user.measurementUnits, () => {
   ui.isMenuOpen = false;
 });
 
-watch(() => weather.currentCityId, () => {
-  user.addToSearchHistory(weather.currentCityId, weather.currentCityName);
+watch(() => weather.current, (current) => {
+  if (!current) return;
+  user.addToSearchHistory(current.id, current.name, current.main?.temp ?? null, user.measurementUnits);
   ui.isMenuOpen = false;
 });
 

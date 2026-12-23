@@ -1,13 +1,7 @@
 import { defineStore } from 'pinia';
-import { useGeolocation, useStorage } from '@vueuse/core';
+import { useStorage } from '@vueuse/core';
 
 export const useUserStore = defineStore('user', () => {
-    // const { coords, locatedAt, error, resume, pause } = useGeolocation({
-    //     enableHighAccuracy: true,
-    //     maximumAge: 0,
-    //     timeout: 10000,
-    // });
-
     // Reactive localStorage state
     const userGeoCoords = useStorage('cloud9-location', { lat: null, lon: null });
     const searchHistory = useStorage('cloud9-history', []);
@@ -18,15 +12,22 @@ export const useUserStore = defineStore('user', () => {
         userGeoCoords.value = { lat, lon };
     };
 
-    const addToSearchHistory = (id, name) => {
+    const addToSearchHistory = (id, name, temp = null, units = null) => {
         const filteredHistory = searchHistory.value.filter(item =>
             item.id !== id
         );
-        searchHistory.value = [{ id, name }, ...filteredHistory].slice(0, 10);
+        searchHistory.value = [{ id, name, temp, units }, ...filteredHistory].slice(0, 10);
     };
 
-    const clearSearchHistory = () => {
-        searchHistory.value = [];
+    const clearSearchHistory = (keepId = null) => {
+        searchHistory.value = searchHistory.value.filter(item => item.id === keepId);
+    };
+
+    // History temps are cached in the units they were fetched in
+    const historyTemp = (item) => {
+        if (item.temp == null) return null;
+        if (item.units === measurementUnits.value) return Math.round(item.temp);
+        return Math.round(measurementUnits.value === 'metric' ? (item.temp - 32) * 5 / 9 : item.temp * 9 / 5 + 32);
     };
 
     const toggleMeasurementUnits = () => {
@@ -40,6 +41,7 @@ export const useUserStore = defineStore('user', () => {
         setUserGeoCoords,
         addToSearchHistory,
         clearSearchHistory,
+        historyTemp,
         toggleMeasurementUnits,
     };
 });
