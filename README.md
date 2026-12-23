@@ -1,4 +1,4 @@
-# Weather Dashboard
+# Cloud9 - Weather Dashboard
 
 Weather dashboard for searching weather data and forecast by city. Weather data is provided by the OpenWeather API, and place search by Open-Meteo.
 
