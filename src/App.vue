@@ -2,8 +2,10 @@
   <div class="h-dvh flex justify-between flex-col">
     <div>
       <Header />
-      <Menu v-if="ui.isMenuOpen" />
-      <Dashboard v-else />
+      <Transition name="fade" mode="out-in">
+        <Menu v-if="ui.isMenuOpen" />
+        <Dashboard v-else />
+      </Transition>
     </div>
     <Footer />
     <div :class="['bg-effect', weather.bgColorClass]"></div>

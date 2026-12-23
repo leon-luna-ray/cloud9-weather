@@ -9,12 +9,16 @@
                 <p class="label-text">Weather App</p>
             </div>
             <!-- Chips share the title row on wider screens and drop to their own row on phones -->
-            <CityChips v-if="!ui.isMenuOpen" class="order-3 w-full md:order-2 md:w-auto md:flex-1 md:min-w-0" />
-            <button v-if="ui.isMenuOpen" aria-label="Close search" @click="ui.isMenuOpen = false"
-                class="w-11 h-11 flex items-center justify-center">
-                <IconClose class="w-8 h-8" />
-            </button>
-            <UnitsToggle v-else class="order-2 md:order-3 shrink-0" />
+            <Transition name="fade" enter-active-class="fade-delayed-enter-active">
+                <CityChips v-if="!ui.isMenuOpen" class="order-3 w-full md:order-2 md:w-auto md:flex-1 md:min-w-0" />
+            </Transition>
+            <Transition name="fade" mode="out-in">
+                <button v-if="ui.isMenuOpen" aria-label="Close search" @click="ui.isMenuOpen = false"
+                    class="order-2 md:order-3 shrink-0 w-11 h-11 flex items-center justify-center">
+                    <IconClose class="w-8 h-8" />
+                </button>
+                <UnitsToggle v-else class="order-2 md:order-3 shrink-0" />
+            </Transition>
         </div>
     </header>
 </template>

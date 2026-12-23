@@ -69,7 +69,7 @@ export const useWeatherStore = defineStore('weather', () => {
   };
 
   // API Calls
-  const load = async (query) => {
+  const load = async (query, displayName = null) => {
     const id = ++requestId;
     const params = { ...query, units: measurementUnits.value, appid: apiKey };
     isLoading.value = true;
@@ -80,7 +80,7 @@ export const useWeatherStore = defineStore('weather', () => {
         api.get('/forecast', { params }),
       ]);
       if (id !== requestId) return false;
-      current.value = weatherRes.data;
+      current.value = displayName ? { ...weatherRes.data, name: displayName } : weatherRes.data;
       forecast.value = forecastRes.data;
       uv.value = null;
       fetchUvData(weatherRes.data.coord, id);
@@ -105,8 +105,9 @@ export const useWeatherStore = defineStore('weather', () => {
     }
   };
 
-  const fetchData = (id, city) => load(id ? { id } : { q: city });
-  const fetchDataByCoords = (lat, lon) => load({ lat, lon });
+  // Coordinates can resolve to a neighbourhood (São Paulo → Liberdade), so keep the name the user picked
+  const fetchData = (id, city) => (id ? load({ id }, city) : load({ q: city }));
+  const fetchDataByCoords = (lat, lon, name = null) => load({ lat, lon }, name);
 
   return {
     current,
