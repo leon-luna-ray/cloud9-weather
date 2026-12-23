@@ -51,6 +51,10 @@
 
 .chips {
     scrollbar-width: none;
+}
+
+.chips-overflow {
+    @apply pr-8;
     mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
@@ -76,4 +80,8 @@
 
 body:not(.reduce-motion) .chip-move {
     transition: transform 0.4s ease-in-out;
+}
+
+body:not(.reduce-motion) .units-thumb {
+    transition: translate 0.3s ease-in-out;
 }
