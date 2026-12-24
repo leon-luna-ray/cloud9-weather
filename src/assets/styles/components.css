@@ -20,15 +20,6 @@
 .bg-effect.fog { --bg-saturate: 0.15; --bg-brightness: 0.85; }
 .bg-effect.night { --bg-brightness: 0.6; }
 
-.cloud-icon {
-    @apply relative;
-}
-
-.cloud-icon::before {
-    @apply absolute left-[-20px] border-red w-[20px] h-full;
-    content: url(../images/cloud-icon.svg);
-}
-
 .data-list {
     @apply grid md:grid-cols-2 gap-x-[2rem] text-center;
 }

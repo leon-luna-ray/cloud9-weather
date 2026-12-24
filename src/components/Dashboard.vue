@@ -106,7 +106,7 @@
 </template>
 
 <script setup>
-import { useWeatherStore } from '../stores/weather'
+import { useWeatherStore } from '@/stores/weather'
 import HourlyChart from '@/components/HourlyChart.vue';
 
 // State
