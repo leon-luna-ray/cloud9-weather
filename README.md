@@ -22,18 +22,6 @@ A weather dashboard for any city: current conditions, the next 24 hours, and a 1
 
 Recent cities, units and your location are saved in your browser's local storage.
 
-## How it works
-
-| Data | Source | Requested from |
-| --- | --- | --- |
-| Current conditions | [OpenWeather](https://openweathermap.org/api) | A Netlify function at `/api/weather` |
-| Hourly, daily and UV | [Open-Meteo](https://open-meteo.com/) | The browser |
-| City suggestions | [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | The browser |
-
-The [function](./netlify/functions/weather.mjs) adds the OpenWeather API key on the server, so the key never reaches the browser. It also caches each result for 10 minutes and limits each visitor to 30 requests a minute.
-
-Security and cache headers are set in [`public/_headers`](./public/_headers). If the app needs to load something from a new domain, add it to the `Content-Security-Policy` there.
-
 ## Setup
 
 You need [pnpm](https://pnpm.io/installation) and the Node version in `.nvmrc`.
@@ -54,16 +42,6 @@ You need [pnpm](https://pnpm.io/installation) and the Node version in `.nvmrc`.
    ```
 
 In development, Vite stands in for the Netlify function: it proxies `/api` to OpenWeather and adds the key.
-
-## Deployment
-
-Pushing to `main` builds the app and deploys it to Netlify with [GitHub Actions](./.github/workflows/deploy.yml). The workflow uses these settings from the `production` environment:
-
-| Name | Type |
-| --- | --- |
-| `OWM_API_KEY` | Secret |
-| `NETLIFY_AUTH_TOKEN` | Secret |
-| `NETLIFY_SITE_ID` | Variable |
 
 ## Technologies
 
