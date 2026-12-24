@@ -6,6 +6,11 @@ import { useUserStore } from '@/stores/user';
 const api = axios.create({ baseURL: '/api' });
 const openMeteoUrl = 'https://api.open-meteo.com/v1/forecast';
 
+const errorMessages = {
+  404: 'City not found.',
+  429: 'Too many requests, try again in a minute.',
+};
+
 const round = (value) => (value == null ? null : Math.round(value));
 export const iconUrl = (code) => (code ? `https://openweathermap.org/img/wn/${code}.png` : null);
 
@@ -140,7 +145,7 @@ export const useWeatherStore = defineStore('weather', () => {
     } catch (err) {
       if (id !== requestId) return false;
       console.error(err);
-      error.value = err.response?.status === 404 ? 'City not found.' : 'Could not load weather data.';
+      error.value = errorMessages[err.response?.status] || 'Could not load weather data.';
       return false;
     } finally {
       if (id === requestId) isLoading.value = false;

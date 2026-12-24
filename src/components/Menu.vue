@@ -20,8 +20,8 @@
 import { useWeatherStore } from '@/stores/weather';
 import { useUserStore } from '@/stores/user';
 
-import Search from './Search.vue';
-import SearchHistory from './SearchHistory.vue';
+import Search from '@/components/Search.vue';
+import SearchHistory from '@/components/SearchHistory.vue';
 
 const user = useUserStore();
 const weather = useWeatherStore();

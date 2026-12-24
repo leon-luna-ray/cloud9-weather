@@ -16,7 +16,7 @@
 import { onMounted, watch } from 'vue';
 import { useMotionPreference } from '@/composables/useMotionPreference';
 
-import { useWeatherStore } from './stores/weather'
+import { useWeatherStore } from '@/stores/weather'
 import { useUiStore } from '@/stores/ui';
 import { useUserStore } from '@/stores/user';
 

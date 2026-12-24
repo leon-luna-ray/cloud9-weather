@@ -10,17 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 12
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: npx netlify-cli deploy --prod --dir=dist --no-build --secret-env "OWM_API_KEY=$OWM_API_KEY"
+      - run: npx --yes netlify-cli@27 deploy --prod --dir=dist --no-build --secret-env "OWM_API_KEY=$OWM_API_KEY"
         env:
           OWM_API_KEY: ${{ secrets.OWM_API_KEY }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
