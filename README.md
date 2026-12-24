@@ -3,7 +3,7 @@
 [![Deploy](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/d1e60ca6-6a13-464d-b3e1-1cecf262ff8c/deploy-status)](https://app.netlify.com/projects/cloud9-weather/deploys)
 
-A weather dashboard for any city: current conditions, the next 24 hours, and a 10-day forecast.
+A weather dashboard for any city: current conditions and a 10-day forecast.
 
 [🚀 https://cloud9.rayluna.dev/](https://cloud9.rayluna.dev/)
 
