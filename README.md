@@ -5,7 +5,7 @@
 
 A weather dashboard for any city: current conditions, the next 24 hours, and a 10-day forecast.
 
-[🚀 https://cloud9-weather.netlify.app/](https://cloud9-weather.netlify.app/)
+[🚀 https://cloud9.rayluna.dev/](https://cloud9.rayluna.dev/)
 
 ![Cloud9 Weather dashboard](./public/img/cloud9-app.png)
 
@@ -51,11 +51,16 @@ In development, Vite stands in for the Netlify function: it proxies `/api` to Op
 - Netlify Functions
 - GitHub Actions
 
+## Links
+
+- Live site: [https://cloud9.rayluna.dev/](https://cloud9.rayluna.dev/)
+- Backup: [https://cloud9-weather.netlify.app/](https://cloud9-weather.netlify.app/)
+- Repo: [https://github.com/leon-luna-ray/cloud9-weather](https://github.com/leon-luna-ray/cloud9-weather)
+
 ## Contact
 
 Author: Ray Luna
 
-If you have any questions about the repo, open an issue or contact me directly at:
-
 - E-Mail: leon.luna.ray@gmail.com
 - GitHub: [leon-luna-ray](https://github.com/leon-luna-ray)
+- Website: [https://www.rayluna.dev/](https://www.rayluna.dev/)
