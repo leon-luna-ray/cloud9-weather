@@ -5,9 +5,11 @@ export const useUiStore = defineStore('ui', () => {
     const isMenuOpen = ref(false);
     const isTransitioning = ref(false);
     const focusSearch = ref(false);
+    const returnFocus = ref(false);
 
     const openSearch = () => {
         focusSearch.value = true;
+        returnFocus.value = true;
         isMenuOpen.value = true;
     };
 
@@ -20,6 +22,7 @@ export const useUiStore = defineStore('ui', () => {
         isMenuOpen,
         isTransitioning,
         focusSearch,
+        returnFocus,
         openSearch,
     };
 });

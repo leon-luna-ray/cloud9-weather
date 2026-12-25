@@ -2,12 +2,15 @@
 
 [![Deploy](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/d1e60ca6-6a13-464d-b3e1-1cecf262ff8c/deploy-status)](https://app.netlify.com/projects/cloud9-weather/deploys)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fcloud9.rayluna.app&label=website)](https://cloud9.rayluna.app/)
+[![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/cloud9-weather/main)](https://github.com/leon-luna-ray/cloud9-weather/commits/main)
+[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Fcloud9-weather%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./package.json)
 
 A weather dashboard for any city: current conditions and a 10-day forecast.
 
-[🚀 https://cloud9.rayluna.dev/](https://cloud9.rayluna.dev/)
+[🚀 https://cloud9.rayluna.app/](https://cloud9.rayluna.app/)
 
-![Cloud9 Weather dashboard](./public/img/cloud9-app.png)
+![Cloud9 Weather dashboard](./docs/images/cloud9-app.png)
 
 ## Features
 
@@ -53,14 +56,14 @@ In development, Vite stands in for the Netlify function: it proxies `/api` to Op
 
 ## Links
 
-- Live site: [https://cloud9.rayluna.dev/](https://cloud9.rayluna.dev/)
+- Live site: [https://cloud9.rayluna.app/](https://cloud9.rayluna.app/)
 - Backup: [https://cloud9-weather.netlify.app/](https://cloud9-weather.netlify.app/)
-- Repo: [https://github.com/leon-luna-ray/cloud9-weather](https://github.com/leon-luna-ray/cloud9-weather)
+- Repo: [https://github.com/leon-luna-ray/cloud9-weather/](https://github.com/leon-luna-ray/cloud9-weather/)
 
 ## Contact
 
 Author: Ray Luna
 
 - E-Mail: leon.luna.ray@gmail.com
-- GitHub: [leon-luna-ray](https://github.com/leon-luna-ray)
+- GitHub: [leon-luna-ray](https://github.com/leon-luna-ray/)
 - Website: [https://www.rayluna.dev/](https://www.rayluna.dev/)

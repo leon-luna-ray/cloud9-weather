@@ -1,6 +1,7 @@
 <template>
   <div class="h-dvh flex justify-between flex-col">
     <div>
+      <p role="status" class="sr-only">{{ status }}</p>
       <Header />
       <Transition name="fade" mode="out-in">
         <Menu v-if="ui.isMenuOpen" />
@@ -13,7 +14,7 @@
 </template>
 
 <script setup>
-import { onMounted, watch } from 'vue';
+import { computed, onMounted, watch } from 'vue';
 import { useMotionPreference } from '@/composables/useMotionPreference';
 
 import { useWeatherStore } from '@/stores/weather'
@@ -29,6 +30,10 @@ import Menu from '@/components/Menu.vue';
 const ui = useUiStore();
 const user = useUserStore();
 const weather = useWeatherStore();
+
+const status = computed(() => weather.current
+  ? `${weather.currentCityName}: ${weather.currentTemperature}${weather.temperatureUnitSymbol}, ${weather.currentDescription}`
+  : '');
 
 // Composables
 useMotionPreference();

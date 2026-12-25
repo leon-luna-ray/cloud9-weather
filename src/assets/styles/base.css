@@ -1,9 +1,13 @@
 body {
-    @apply text-white font-lexend;
+    @apply bg-[#4a4fb8] text-white font-lexend;
 }
 
 button {
     @apply hover:cursor-pointer;
+}
+
+:focus-visible {
+    @apply outline-2 outline-offset-2 outline-current;
 }
 /* .label-text {
     @apply text-[0.875rem] uppercase tracking-wide;
