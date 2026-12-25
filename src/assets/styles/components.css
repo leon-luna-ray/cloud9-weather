@@ -4,18 +4,17 @@
 
 /* Base texture is violet; weather classes only set the variables so filter keeps one shape and transitions smoothly */
 .bg-effect {
-    --bg-hue: 0deg;
-    --bg-saturate: 1;
+    --bg-hue: 292deg;
+    --bg-saturate: 0.6;
     --bg-brightness: 0.65;
     filter: blur(100px) hue-rotate(var(--bg-hue)) saturate(var(--bg-saturate)) brightness(var(--bg-brightness));
     transition: filter 2s ease-in-out;
 }
 
-.bg-effect.clear { --bg-hue: 110deg; --bg-saturate: 1.8; }
-.bg-effect.clear-night { --bg-hue: 320deg; --bg-brightness: 0.55; }
-.bg-effect.clouds { --bg-hue: 310deg; --bg-saturate: 0.45; }
-.bg-effect.rain { --bg-hue: 280deg; }
-.bg-effect.storm { --bg-hue: 340deg; --bg-saturate: 0.7; --bg-brightness: 0.5; }
+.bg-effect.clear { --bg-hue: 125deg; --bg-saturate: 1.8; }
+.bg-effect.clear-night { --bg-hue: 305deg; --bg-saturate: 1; --bg-brightness: 0.55; }
+.bg-effect.rain { --bg-hue: 290deg; --bg-saturate: 0.9; }
+.bg-effect.storm { --bg-hue: 305deg; --bg-saturate: 0.6; --bg-brightness: 0.5; }
 .bg-effect.snow { --bg-hue: 300deg; --bg-saturate: 0.3; }
 .bg-effect.fog { --bg-saturate: 0.15; }
 .bg-effect.night { --bg-brightness: 0.55; }

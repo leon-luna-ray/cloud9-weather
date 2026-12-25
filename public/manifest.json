@@ -3,8 +3,8 @@
   "name": "Cloud9 Weather",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#4a4fb8",
-  "background_color": "#4a4fb8",
+  "theme_color": "#3f6b86",
+  "background_color": "#3f6b86",
   "icons": [
     {
       "src": "/icons/icon-192.png",
