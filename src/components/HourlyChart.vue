@@ -1,6 +1,6 @@
 <template>
     <div class="relative">
-        <div class="hourly-chart overflow-x-auto pb-2">
+        <div class="hourly-chart overflow-x-auto pb-2" tabindex="0" role="region" aria-label="Hourly chart">
             <div class="relative" :style="{ width: `${width}px` }" @pointermove="onPointer" @pointerdown="onPointer"
                 @pointerleave="active = null">
                 <svg :width="width" :height="height" :viewBox="`0 0 ${width} ${height}`" aria-hidden="true" class="block">
@@ -40,20 +40,22 @@
             Chance of rain
         </p>
 
-        <table class="sr-only">
-            <caption>Hourly forecast</caption>
-            <thead>
-                <tr><th>Time</th><th>Temperature</th><th>Conditions</th><th>Chance of rain</th></tr>
-            </thead>
-            <tbody>
-                <tr v-for="(hour, i) in hours" :key="hour.localTime">
-                    <td>{{ i === 0 ? 'Now' : formatHour(hour.localTime) }}</td>
-                    <td>{{ hour.temp }}°</td>
-                    <td>{{ hour.description }}</td>
-                    <td>{{ hour.pop }}%</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="sr-only">
+            <table>
+                <caption>Hourly forecast</caption>
+                <thead>
+                    <tr><th scope="col">Time</th><th scope="col">Temperature</th><th scope="col">Conditions</th><th scope="col">Chance of rain</th></tr>
+                </thead>
+                <tbody>
+                    <tr v-for="(hour, i) in hours" :key="hour.localTime">
+                        <td>{{ i === 0 ? 'Now' : formatHour(hour.localTime) }}</td>
+                        <td>{{ hour.temp }}°</td>
+                        <td>{{ hour.description }}</td>
+                        <td>{{ hour.pop }}%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </template>
 

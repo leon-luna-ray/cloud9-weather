@@ -11,7 +11,7 @@
                     </button>
                 </TransitionGroup>
             </div>
-            <button @click="ui.openSearch" aria-label="Add a city" class="chip chip-icon chip-add">
+            <button ref="addButton" @click="ui.openSearch" aria-label="Add a city" class="chip chip-icon chip-add">
                 <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
             </button>
             <button :disabled="isLocating" @click="locate" aria-label="Use my location"
@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useResizeObserver } from '@vueuse/core';
 import { useWeatherStore } from '@/stores/weather';
 import { useUserStore } from '@/stores/user';
@@ -39,6 +39,7 @@ const ui = useUiStore();
 const { isLocating, locationError, locate } = useLocate();
 
 const row = ref(null);
+const addButton = ref(null);
 const isOverflowing = ref(false);
 
 const errorMessage = computed(() => locationError.value || weather.error);
@@ -61,4 +62,10 @@ const checkOverflow = () => {
 
 watch(() => weather.currentCityId, scrollToStart);
 useResizeObserver(row, checkOverflow);
+
+onMounted(() => {
+    if (!ui.returnFocus) return;
+    addButton.value?.focus();
+    ui.returnFocus = false;
+});
 </script>

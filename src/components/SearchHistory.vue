@@ -1,11 +1,11 @@
 <template>
     <div class="flex flex-col gap-[0.625rem]">
-        <p class="label-text">Recent</p>
+        <h2 class="label-text">Recent</h2>
         <ul v-if="user.searchHistory.length" class="border-b border-white/50">
             <li v-for="(item, index) in user.searchHistory" :key="item.id" class="border-t border-white/50">
                 <button @click="handleClick(item)" :aria-current="item.id === weather.currentCityId ? 'true' : undefined"
                     class="w-full min-h-[72px] flex items-center gap-[0.875rem] text-left transition-opacity hover:opacity-75">
-                    <span class="text-[0.8125rem] w-[1.5rem] opacity-85">{{ String(index + 1).padStart(2, '0') }}</span>
+                    <span class="text-[0.8125rem] w-[1.5rem]">{{ String(index + 1).padStart(2, '0') }}</span>
                     <span class="flex-1 min-w-0 flex items-center gap-[0.625rem]">
                         <span class="display-3 text-[2.375rem] leading-[1.1] truncate">{{ item.name }}</span>
                         <span v-if="item.id === weather.currentCityId"
@@ -15,7 +15,7 @@
                 </button>
             </li>
         </ul>
-        <p v-else class="text-white/80">No recent cities yet.</p>
+        <p v-else>No recent cities yet.</p>
     </div>
 </template>
 

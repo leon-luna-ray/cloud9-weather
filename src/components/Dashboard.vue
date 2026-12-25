@@ -8,13 +8,13 @@
                     <h1 class="display-1 ">{{ weather.currentCityName }}</h1>
                     <div class="flex items-center">
                         <p class="label-text text-[1rem]">{{ weather.currentDescription }}</p>
-                        <img v-if="weather.currentIconUrl" :src="weather.currentIconUrl" alt="Current weather icon" />
+                        <img v-if="weather.currentIconUrl" :src="weather.currentIconUrl" alt="" />
                     </div>
                     <p class="display-super py-[0.5rem]">{{ weather.currentTemperature }}<span class="text-[4rem]">{{
                         weather.temperatureUnitSymbol }}</span>
                     </p>
                     <div class="flex justify-center gap-[0.5rem] [&_p]:text-[1.25rem]">
-                        <p class="label-text">H: {{ weather.currentMaxTemperature }}°</p>|
+                        <p class="label-text">H: {{ weather.currentMaxTemperature }}°</p><span aria-hidden="true">|</span>
                         <p class="label-text">L: {{ weather.currentMinTemperature }}°</p>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                 <!-- Daily -->
                 <div v-if="weather.dailyForecast.length" class="widget col-span-12 w-full p-[2rem] flex flex-col gap-[2rem]">
                     <h2 class="text-[1.75rem] font-bold display-3 text-center">{{ weather.dailyForecast.length }}-Day Forecast</h2>
-                    <ul class="daily-forecast flex gap-4 overflow-x-auto pb-2">
+                    <ul tabindex="0" aria-label="Daily forecast" class="daily-forecast flex gap-4 overflow-x-auto pb-2">
                         <li v-for="day in weather.dailyForecast" :key="day.date"
                             class="shrink-0 w-[10rem] flex flex-col items-center p-4 rounded-lg bg-white/40 backdrop-blur-lg border-black border-[2px]">
                             <h3 class="font-semibold text-lg display-3">{{ formatDate(day.date) }}</h3>
