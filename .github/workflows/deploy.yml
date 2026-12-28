@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy to Netlify
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
 
 jobs:
   deploy:
+    name: Deploy to Netlify
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -20,7 +21,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: npx --yes netlify-cli@27 deploy --prod --dir=dist --no-build --secret-env "OWM_API_KEY=$OWM_API_KEY"
+      - name: Deploy to Netlify
+        run: npx --yes netlify-cli@27 deploy --prod --dir=dist --no-build --secret-env "OWM_API_KEY=$OWM_API_KEY"
         env:
           OWM_API_KEY: ${{ secrets.OWM_API_KEY }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

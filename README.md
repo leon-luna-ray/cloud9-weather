@@ -1,6 +1,6 @@
 # Cloud9 - Weather Dashboard
 
-[![Deploy](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml)
+[![Deploy to Netlify](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/cloud9-weather/actions/workflows/deploy.yml)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/d1e60ca6-6a13-464d-b3e1-1cecf262ff8c/deploy-status)](https://app.netlify.com/projects/cloud9-weather/deploys)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fcloud9.rayluna.app&label=website)](https://cloud9.rayluna.app/)
 [![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/cloud9-weather/main)](https://github.com/leon-luna-ray/cloud9-weather/commits/main)
